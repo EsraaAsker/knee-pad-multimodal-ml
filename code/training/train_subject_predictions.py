@@ -1,4 +1,4 @@
-from pathlib import Path
+from pathlib import Path)
 import os, json, random
 import numpy as np
 import pandas as pd
@@ -19,7 +19,7 @@ SUBSET = json.loads(os.environ.get("SUBSET", "[1,2,3,4,5,6,7,8]"))
 CONFIG = os.environ.get("CONFIG", "strict")
 EPOCHS = int(os.environ.get("EPOCHS", "5"))
 INNER_FOLDS = int(os.environ.get("INNER_FOLDS", "1"))
-THREADS = int(os.environ.get("TORCH_THREADS", str(max(1, min(8, os.cpu_count() or 2))))
+THREADS = int(os.environ.get("TORCH_THREADS", str(max(1, min(8, os.cpu_count() or 2)))))
 
 random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED); torch.set_num_threads(THREADS)
 
