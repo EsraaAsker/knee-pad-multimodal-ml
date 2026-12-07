@@ -1,10 +1,13 @@
+# Multimodal EMG-IMU Recognition of Rehabilitation Exercise Quality
 
+![tests](https://github.com/EsraaAsker/knee-pad-multimodal-ml/actions/workflows/tests.yml/badge.svg)
+
+Code and protocol for recognising rehabilitation exercise quality from wearable sEMG and IMU
+recordings: data preparation, a multimodal CNN-Transformer, participant-independent evaluation,
+the sensor-configuration study, and metric aggregation. The recordings come from the public
+KneE-PAD dataset; nothing patient-identifiable is redistributed here.
 
 ## Overview
-
-This repository contains the source code supporting:
-
-
 
 The code covers data preparation, multimodal CNN--Transformer training, participant-independent evaluation, sensor-configuration evaluation, and metric aggregation.
 
@@ -47,7 +50,7 @@ The preprocessing scripts generate the processed arrays and metadata required by
 - Participant-grouped, label-stratified outer folds: 5 outer folds. Epoch selection uses a participant-grouped inner split within the training participants. Normalization statistics are computed from the training partition only.
 - Loss: cross-entropy with class weights proportional to the square root of inverse class frequency, with label smoothing 0.04.
 - Metrics: accuracy, balanced accuracy, and Macro-F1; trial-level aggregation is provided by the evaluation script.
-- IMU configurations supported by the participant-independent script, with all 8 sEMG channels retained when `USE_EMG=1): full `[1,2,3,4,5,6,7,8]`, right-side `[1,2,3,4]`, right thigh--shank `[1,3]`, left thigh--shank `[5,7]`, and single `[1]`.
+- IMU configurations supported by the participant-independent script, with all 8 sEMG channels retained when `USE_EMG=1`: full `[1,2,3,4,5,6,7,8]`, right-side `[1,2,3,4]`, right thigh--shank `[1,3]`, left thigh--shank `[5,7]`, and single `[1]`.
 - The `SEED` environment variable controls the run seed; repeat the strict run with the study's specified seeds when reproducing the multi-seed analysis.
 
 ## Models
